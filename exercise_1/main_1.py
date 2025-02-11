@@ -7,7 +7,6 @@ data_folder.mkdir(parents=True, exist_ok=True)
 
 url = 'http://137.184.71.65:8080/fhir/Patient'
 response = requests.get(url)
-
 if response.status_code == 200:
     json_data = response.json()
 
@@ -28,21 +27,24 @@ if response.status_code == 200:
         ])
 
         patient_details = {
-            'ID': patient_resource.get('id', ''),
-            'First Name': patient_resource.get('name', [{}])[0].get('given', [''])[0],
-            'Last Name': patient_resource.get('name', [{}])[0].get('family', ''),
+            'Resource Type': patient_resource.get('resourceType', 'Patient'),  # Always 'Patient'
+            'Resource ID': patient_resource.get('id', ''),
+            'Active': patient_resource.get('active', False),  # Whether the patient is active
+            'Patient ID': patient_resource.get('id', ''),
+            'Given Name': patient_resource.get('name', [{}])[0].get('given', [''])[0],
+            'Family Name': patient_resource.get('name', [{}])[0].get('family', ''),
             'Gender': patient_resource.get('gender', ''),
-            'Birth Date': patient_resource.get('birthDate', ''),
+            'Birth Date (YYYY-MM-DD)': patient_resource.get('birthDate', ''),
             'Deceased': patient_resource.get('deceasedBoolean', False),
-            'Full Address': address_line
+            'Patient Address': address_line
         }
 
         patient_list.append(patient_details)
 
     patient_df = pd.DataFrame(patient_list)
 
-    csv_file_path = data_folder / 'patient_data.csv'
+    csv_file_path = data_folder / 'patient_records.csv'
+
     patient_df.to_csv(csv_file_path, index=False)
-    print(f"Patient data saved to {csv_file_path}")
 
 
