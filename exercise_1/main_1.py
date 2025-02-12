@@ -46,7 +46,7 @@ def patient_details(json_data):
 
         patient_list.append(patient_detail)
 
-     return patient_list
+      return patient_list
 
 def patient_csv(patient_list, data_directory):
     patient_df = pd.DataFrame(patient_list)
